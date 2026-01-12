@@ -189,80 +189,80 @@
 
 ---
 
-## Phase 5: Views & Filters (15분)
+## Phase 5: Views & Filters (15분) ✅
 
 ### 5.1 Feature 5: 캘린더 뷰
 
 #### Server Actions
-- [ ] TEST: `getBookingsByDateRange` - 월간 예약 조회 (복합 인덱스 활용)
-- [ ] TEST: `getBookingsByDate` - 특정 날짜 예약 조회
-- [ ] IMPLEMENT: `actions/booking.ts` (추가)
-- [ ] VERIFY: Drizzle Studio에서 날짜 범위 쿼리 확인
+- [x] TEST: `getBookingsByDateRange` - 월간 예약 조회 (복합 인덱스 활용)
+- [x] TEST: `getBookingsByDate` - 특정 날짜 예약 조회
+- [x] IMPLEMENT: `actions/booking.ts` (추가)
+- [x] VERIFY: Drizzle Studio에서 날짜 범위 쿼리 확인
 
 #### UI Components (shadcn/ui Calendar 기반)
-- [ ] TEST: CalendarView 월간 렌더링
-- [ ] TEST: 날짜별 예약 수 표시 (Badge 오버레이)
-- [ ] TEST: 이전/다음 월 네비게이션
-- [ ] TEST: 날짜 클릭 → 해당 일 예약 목록 (사이드 패널)
-- [ ] TEST: 예약 클릭 → 상세 모달
-- [ ] IMPLEMENT: `components/calendar/calendar-view.tsx`
-- [ ] IMPLEMENT: `components/calendar/day-booking-list.tsx`
-- [ ] IMPLEMENT: `components/calendar/booking-modal.tsx`
-- [ ] VERIFY: 브라우저에서 캘린더 동작 테스트
+- [x] TEST: CalendarView 월간 렌더링
+- [x] TEST: 날짜별 예약 수 표시 (Badge 오버레이)
+- [x] TEST: 이전/다음 월 네비게이션
+- [x] TEST: 날짜 클릭 → 해당 일 예약 목록 (사이드 패널)
+- [x] TEST: 예약 클릭 → 상세 모달
+- [x] IMPLEMENT: `components/calendar/calendar-view.tsx`
+- [x] IMPLEMENT: `components/calendar/day-booking-list.tsx`
+- [x] IMPLEMENT: `components/calendar/booking-modal.tsx`
+- [x] VERIFY: 브라우저에서 캘린더 동작 테스트
 
 ### 5.2 Feature 7: 검색 & 필터
 
 #### Server Actions
-- [ ] TEST: `searchBookings` - 복합 필터 (날짜, 상태, 서비스, 고객)
-- [ ] IMPLEMENT: `actions/booking.ts` (추가)
-- [ ] VERIFY: 각 필터 조합별 결과 확인
+- [x] TEST: `searchBookings` - 복합 필터 (날짜, 상태, 서비스, 고객)
+- [x] IMPLEMENT: `actions/booking.ts` (추가)
+- [x] VERIFY: 각 필터 조합별 결과 확인
 
 #### UI Components
-- [ ] TEST: FilterBar 렌더링
-- [ ] TEST: 날짜 범위 선택 (DateRangePicker)
-- [ ] TEST: 상태 필터 (multi-select)
-- [ ] TEST: 서비스 필터 (select)
-- [ ] TEST: 고객명/연락처 검색 (input)
-- [ ] TEST: 필터 적용 → 목록 갱신
-- [ ] IMPLEMENT: `components/booking/filter-bar.tsx`
-- [ ] VERIFY: 브라우저에서 필터 조합 테스트
+- [x] TEST: FilterBar 렌더링
+- [x] TEST: 날짜 범위 선택 (DateRangePicker)
+- [x] TEST: 상태 필터 (multi-select)
+- [x] TEST: 서비스 필터 (select)
+- [x] TEST: 고객명/연락처 검색 (input)
+- [x] TEST: 필터 적용 → 목록 갱신
+- [x] IMPLEMENT: `components/booking/filter-bar.tsx`
+- [x] VERIFY: 브라우저에서 필터 조합 테스트
 
 ### 5.3 Feature 9: 예약 목록 테이블
 
 #### UI Components
-- [ ] TEST: BookingTable 렌더링
-- [ ] TEST: 정렬 (날짜, 상태, 서비스)
-- [ ] TEST: 페이지네이션
-- [ ] TEST: 빠른 상태 변경 버튼
-- [ ] TEST: 행 클릭 → 상세 모달
-- [ ] IMPLEMENT: `components/booking/booking-table.tsx`
-- [ ] VERIFY: 브라우저에서 테이블 동작 테스트
+- [x] TEST: BookingTable 렌더링
+- [x] TEST: 정렬 (날짜, 상태, 서비스)
+- [x] TEST: 페이지네이션
+- [x] TEST: 빠른 상태 변경 버튼
+- [x] TEST: 행 클릭 → 상세 모달
+- [x] IMPLEMENT: `components/booking/booking-table.tsx`
+- [x] VERIFY: 브라우저에서 테이블 동작 테스트
 
 ---
 
-## Phase 6: Dashboard & Polish (10분)
+## Phase 6: Dashboard & Polish (10분) ✅
 
 ### 6.1 Feature 8: 대시보드 & 통계
 
 #### Server Actions (캐싱 적용)
-- [ ] TEST: `getDashboardStats` - 오늘/이번 주/이번 달 예약 수
-- [ ] TEST: `getRevenueStats` - 매출 통계 (completed만)
-- [ ] TEST: `getServiceBookingStats` - 서비스별 예약 비율
-- [ ] TEST: `getBookingTrend` - 일별 예약 추이 (최근 7일)
-- [ ] TEST: `getTodayBookings` - 오늘 예약 목록
-- [ ] IMPLEMENT: `actions/stats.ts` (unstable_cache 적용)
-- [ ] VERIFY: Drizzle Studio에서 집계 쿼리 확인
+- [x] TEST: `getDashboardStats` - 오늘/이번 주/이번 달 예약 수
+- [x] TEST: `getRevenueStats` - 매출 통계 (completed만)
+- [x] TEST: `getServiceBookingStats` - 서비스별 예약 비율
+- [x] TEST: `getBookingTrend` - 일별 예약 추이 (최근 7일)
+- [x] TEST: `getTodayBookings` - 오늘 예약 목록
+- [x] IMPLEMENT: `actions/stats.ts` (unstable_cache 적용)
+- [x] VERIFY: Drizzle Studio에서 집계 쿼리 확인
 
 #### UI Components
-- [ ] TEST: StatsCards 4개 렌더링 (오늘/주/월/매출)
-- [ ] TEST: ServiceChart (Pie) - 서비스별 비율
-- [ ] TEST: BookingTrendChart (Bar) - 일별 추이
-- [ ] TEST: TodayBookings - 오늘 예약 리스트
-- [ ] IMPLEMENT: `components/dashboard/stats-cards.tsx`
-- [ ] IMPLEMENT: `components/dashboard/service-chart.tsx`
-- [ ] IMPLEMENT: `components/dashboard/booking-trend-chart.tsx`
-- [ ] IMPLEMENT: `components/dashboard/today-bookings.tsx`
-- [ ] VERIFY: 브라우저에서 차트 렌더링 확인
+- [x] TEST: StatsCards 4개 렌더링 (오늘/주/월/매출)
+- [x] TEST: ServiceChart (Pie) - 서비스별 비율
+- [x] TEST: BookingTrendChart (Bar) - 일별 추이
+- [x] TEST: TodayBookings - 오늘 예약 리스트
+- [x] IMPLEMENT: `components/dashboard/stats-cards.tsx`
+- [x] IMPLEMENT: `components/dashboard/service-chart.tsx`
+- [x] IMPLEMENT: `components/dashboard/booking-trend-chart.tsx`
+- [x] IMPLEMENT: `components/dashboard/today-bookings.tsx`
+- [x] VERIFY: 브라우저에서 차트 렌더링 확인
 
 ### 6.2 Feature 10: 알림 UI
 

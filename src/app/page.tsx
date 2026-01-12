@@ -1,9 +1,20 @@
 import { getServices } from '@/actions/service';
 import { getBusinessHours } from '@/actions/business-hours';
 import { getBookings } from '@/actions/booking';
+import {
+  getDashboardStats,
+  getServiceBookingStats,
+  getBookingTrend,
+  getTodayBookings,
+} from '@/actions/stats';
 import { ServiceList } from '@/components/service/service-list';
 import { BusinessHoursForm } from '@/components/service/business-hours-form';
 import { BookingList } from '@/components/booking/booking-list';
+import { CalendarView } from '@/components/calendar/calendar-view';
+import { StatsCards } from '@/components/dashboard/stats-cards';
+import { ServiceChart } from '@/components/dashboard/service-chart';
+import { BookingTrendChart } from '@/components/dashboard/booking-trend-chart';
+import { TodayBookings } from '@/components/dashboard/today-bookings';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default async function Home() {
@@ -14,6 +25,12 @@ export default async function Home() {
   const services = servicesResult.data || [];
   const businessHours = hoursResult.data || [];
   const bookings = bookingsResult.data || [];
+
+  // Dashboard stats
+  const dashboardStats = await getDashboardStats();
+  const serviceStats = await getServiceBookingStats();
+  const bookingTrend = await getBookingTrend();
+  const todayBookings = await getTodayBookings();
 
   return (
     <div className="min-h-screen bg-background">
@@ -30,6 +47,7 @@ export default async function Home() {
             <TabsTrigger value="services">서비스 관리</TabsTrigger>
             <TabsTrigger value="hours">영업시간</TabsTrigger>
             <TabsTrigger value="bookings">예약 관리</TabsTrigger>
+            <TabsTrigger value="calendar">캘린더</TabsTrigger>
             <TabsTrigger value="customers">고객 관리</TabsTrigger>
             <TabsTrigger value="dashboard">대시보드</TabsTrigger>
           </TabsList>
@@ -46,6 +64,10 @@ export default async function Home() {
             <BookingList bookings={bookings} services={services} />
           </TabsContent>
 
+          <TabsContent value="calendar">
+            <CalendarView bookings={bookings} />
+          </TabsContent>
+
           <TabsContent value="customers">
             <div className="text-center py-12 text-muted-foreground">
               고객 관리 기능은 Phase 4에서 구현됩니다.
@@ -53,8 +75,20 @@ export default async function Home() {
           </TabsContent>
 
           <TabsContent value="dashboard">
-            <div className="text-center py-12 text-muted-foreground">
-              대시보드 기능은 Phase 6에서 구현됩니다.
+            <div className="space-y-6">
+              <StatsCards
+                todayBookings={dashboardStats.todayBookings}
+                weekBookings={dashboardStats.weekBookings}
+                monthBookings={dashboardStats.monthBookings}
+                totalRevenue={dashboardStats.totalRevenue}
+              />
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <ServiceChart data={serviceStats} />
+                <BookingTrendChart data={bookingTrend} />
+              </div>
+
+              <TodayBookings bookings={todayBookings} />
             </div>
           </TabsContent>
         </Tabs>

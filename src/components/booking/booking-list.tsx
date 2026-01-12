@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Service, Booking, Customer } from '@/lib/db/schema';
 import { Button } from '@/components/ui/button';
 import {
@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/table';
 import { BookingStatusBadge } from './booking-status-badge';
 import { BookingForm } from './booking-form';
+import { BookingFilter, FilterValues } from './booking-filter';
 import { updateBookingStatus } from '@/actions/booking';
 import { toast } from 'sonner';
 
@@ -30,6 +31,41 @@ type BookingListProps = {
 export function BookingList({ bookings: initialBookings, services }: BookingListProps) {
   const [bookings, setBookings] = useState(initialBookings);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [filters, setFilters] = useState<FilterValues>({
+    startDate: '',
+    endDate: '',
+    status: 'all',
+    customerQuery: '',
+  });
+
+  const filteredBookings = useMemo(() => {
+    return bookings.filter(({ booking, customer }) => {
+      // Filter by date range
+      if (filters.startDate && booking.date < filters.startDate) {
+        return false;
+      }
+      if (filters.endDate && booking.date > filters.endDate) {
+        return false;
+      }
+
+      // Filter by status
+      if (filters.status !== 'all' && booking.status !== filters.status) {
+        return false;
+      }
+
+      // Filter by customer query (name or phone)
+      if (filters.customerQuery) {
+        const query = filters.customerQuery.toLowerCase();
+        const nameMatch = customer?.name?.toLowerCase().includes(query);
+        const phoneMatch = customer?.phone?.toLowerCase().includes(query);
+        if (!nameMatch && !phoneMatch) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  }, [bookings, filters]);
 
   const handleStatusChange = async (bookingId: string, newStatus: 'confirmed' | 'completed' | 'cancelled') => {
     const result = await updateBookingStatus(bookingId, newStatus);
@@ -54,6 +90,8 @@ export function BookingList({ bookings: initialBookings, services }: BookingList
         <Button onClick={() => setIsFormOpen(true)}>+ 새 예약</Button>
       </div>
 
+      <BookingFilter onFilterChange={setFilters} />
+
       <Table>
         <TableHeader>
           <TableRow>
@@ -67,14 +105,14 @@ export function BookingList({ bookings: initialBookings, services }: BookingList
           </TableRow>
         </TableHeader>
         <TableBody>
-          {bookings.length === 0 ? (
+          {filteredBookings.length === 0 ? (
             <TableRow>
               <TableCell colSpan={7} className="text-center text-muted-foreground">
-                예약이 없습니다.
+                {bookings.length === 0 ? '예약이 없습니다.' : '필터 조건에 맞는 예약이 없습니다.'}
               </TableCell>
             </TableRow>
           ) : (
-            bookings.map(({ booking, service, customer }) => (
+            filteredBookings.map(({ booking, service, customer }) => (
               <TableRow key={booking.id}>
                 <TableCell>{booking.date}</TableCell>
                 <TableCell>
