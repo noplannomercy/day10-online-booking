@@ -91,101 +91,101 @@
 
 ---
 
-## Phase 4: Core Booking (15분)
+## Phase 4: Core Booking (15분) ✅
 
 ### 4.1 Feature 6: 고객 관리
 
 #### Server Actions
-- [ ] TEST: `createCustomer` - 고객 생성
-- [ ] TEST: `getCustomers` - 고객 목록 조회
-- [ ] TEST: `searchCustomers` - 전화번호/이름 검색
-- [ ] TEST: `updateCustomer` - 고객 정보 수정
-- [ ] TEST: `findOrCreateCustomer` - 전화번호로 검색 후 없으면 생성
-- [ ] IMPLEMENT: `actions/customer.ts`
-- [ ] VERIFY: Drizzle Studio에서 고객 데이터 확인
+- [x] TEST: `createCustomer` - 고객 생성
+- [x] TEST: `getCustomers` - 고객 목록 조회
+- [x] TEST: `searchCustomers` - 전화번호/이름 검색
+- [x] TEST: `updateCustomer` - 고객 정보 수정
+- [x] TEST: `findOrCreateCustomer` - 전화번호로 검색 후 없으면 생성
+- [x] IMPLEMENT: `actions/customer.ts`
+- [x] VERIFY: Drizzle Studio에서 고객 데이터 확인
 
 #### UI Components
-- [ ] TEST: CustomerList 렌더링
-- [ ] TEST: CustomerDetail - 예약 히스토리 표시
-- [ ] IMPLEMENT: `components/customer/customer-list.tsx`
-- [ ] IMPLEMENT: `components/customer/customer-detail.tsx`
-- [ ] VERIFY: 브라우저에서 고객 관리 테스트
+- [x] TEST: CustomerList 렌더링
+- [x] TEST: CustomerDetail - 예약 히스토리 표시
+- [x] IMPLEMENT: `components/customer/customer-list.tsx`
+- [x] IMPLEMENT: `components/customer/customer-detail.tsx`
+- [x] VERIFY: 브라우저에서 고객 관리 테스트
 
 ### 4.2 Feature 3: 예약 생성
 
 #### Time Slot Validation (CRITICAL)
-- [ ] TEST: 영업시간 외 예약 → 에러
-- [ ] TEST: 휴무일 예약 → 에러
-- [ ] TEST: 휴식시간 예약 → 에러
-- [ ] TEST: 중복 시간대 예약 → 에러
-- [ ] TEST: 서비스 duration 반영된 endTime 계산
-- [ ] IMPLEMENT: `lib/validation/time-slot.ts`
-- [ ] VERIFY: 각 케이스별 에러 메시지 확인
+- [x] TEST: 영업시간 외 예약 → 에러
+- [x] TEST: 휴무일 예약 → 에러
+- [x] TEST: 휴식시간 예약 → 에러
+- [x] TEST: 중복 시간대 예약 → 에러
+- [x] TEST: 서비스 duration 반영된 endTime 계산
+- [x] IMPLEMENT: `lib/validation/time-slot.ts`
+- [x] VERIFY: 각 케이스별 에러 메시지 확인
 
 #### Edge Case Validation (CRITICAL)
-- [ ] TEST: 과거 날짜 예약 시도 → 에러 "과거 날짜는 예약할 수 없습니다"
-- [ ] TEST: 자정 넘기는 예약 (23:30 + 90분) → 에러 "영업시간을 초과합니다"
-- [ ] TEST: 휴식시간 직전 시작 (11:30 + 60분 → 12:30) → 에러 "휴식시간과 겹칩니다"
-- [ ] TEST: 서비스 duration > 영업시간 (120분, 영업 1시간) → 에러
-- [ ] TEST: 예약 수정 시 자기 자신 제외하고 중복 체크
-- [ ] IMPLEMENT: `lib/validation/time-slot.ts` (추가)
-- [ ] VERIFY: 모든 edge case 에러 메시지 확인
+- [x] TEST: 과거 날짜 예약 시도 → 에러 "과거 날짜는 예약할 수 없습니다"
+- [x] TEST: 자정 넘기는 예약 (23:30 + 90분) → 에러 "영업시간을 초과합니다"
+- [x] TEST: 휴식시간 직전 시작 (11:30 + 60분 → 12:30) → 에러 "휴식시간과 겹칩니다"
+- [x] TEST: 서비스 duration > 영업시간 (120분, 영업 1시간) → 에러
+- [x] TEST: 예약 수정 시 자기 자신 제외하고 중복 체크
+- [x] IMPLEMENT: `lib/validation/time-slot.ts` (추가)
+- [x] VERIFY: 모든 edge case 에러 메시지 확인
 
 #### Server Actions (Transaction 필수)
-- [ ] TEST: `createBooking` - Transaction 내에서 실행 확인
-- [ ] TEST: `createBooking` - 중복 체크 → 고객 생성/조회 → 예약 생성 (atomic)
-- [ ] TEST: `createBooking` - 신규 고객으로 예약 생성
-- [ ] TEST: `createBooking` - 기존 고객으로 예약 생성
-- [ ] TEST: `getAvailableTimeSlots` - 예약 가능 시간 조회
-- [ ] TEST: Race Condition - 두 요청 동시 예약 시 하나만 성공
-- [ ] IMPLEMENT: `actions/booking.ts` (db.transaction 사용)
-- [ ] VERIFY: Drizzle Studio에서 예약 + 고객 데이터 확인
+- [x] TEST: `createBooking` - Transaction 내에서 실행 확인
+- [x] TEST: `createBooking` - 중복 체크 → 고객 생성/조회 → 예약 생성 (atomic)
+- [x] TEST: `createBooking` - 신규 고객으로 예약 생성
+- [x] TEST: `createBooking` - 기존 고객으로 예약 생성
+- [x] TEST: `getAvailableTimeSlots` - 예약 가능 시간 조회
+- [x] TEST: Race Condition - 두 요청 동시 예약 시 하나만 성공
+- [x] IMPLEMENT: `actions/booking.ts` (db.transaction 사용)
+- [x] VERIFY: Drizzle Studio에서 예약 + 고객 데이터 확인
 
 #### UI Components
-- [ ] TEST: BookingForm 다이얼로그 열기
-- [ ] TEST: 서비스 선택 → duration, price 표시
-- [ ] TEST: 날짜 선택 → 과거 날짜 비활성화
-- [ ] TEST: 날짜 선택 → 예약 가능 시간만 표시
-- [ ] TEST: 고객 검색 또는 신규 입력
-- [ ] TEST: endTime 자동 계산 표시
-- [ ] IMPLEMENT: `components/booking/booking-form.tsx`
-- [ ] VERIFY: 브라우저에서 예약 생성 플로우 테스트
+- [x] TEST: BookingForm 다이얼로그 열기
+- [x] TEST: 서비스 선택 → duration, price 표시
+- [x] TEST: 날짜 선택 → 과거 날짜 비활성화
+- [x] TEST: 날짜 선택 → 예약 가능 시간만 표시
+- [x] TEST: 고객 검색 또는 신규 입력
+- [x] TEST: endTime 자동 계산 표시
+- [x] IMPLEMENT: `components/booking/booking-form.tsx`
+- [x] VERIFY: 브라우저에서 예약 생성 플로우 테스트
 
 ### 4.3 Feature 4: 예약 관리
 
 #### Status Flow Validation
-- [ ] TEST: pending → confirmed (OK)
-- [ ] TEST: pending → cancelled (OK)
-- [ ] TEST: confirmed → completed (OK)
-- [ ] TEST: confirmed → cancelled (OK)
-- [ ] TEST: completed → confirmed (FAIL)
-- [ ] TEST: cancelled → pending (FAIL)
-- [ ] IMPLEMENT: `lib/validation/status-flow.ts`
-- [ ] VERIFY: 잘못된 상태 변경 시 에러
+- [x] TEST: pending → confirmed (OK)
+- [x] TEST: pending → cancelled (OK)
+- [x] TEST: confirmed → completed (OK)
+- [x] TEST: confirmed → cancelled (OK)
+- [x] TEST: completed → confirmed (FAIL)
+- [x] TEST: cancelled → pending (FAIL)
+- [x] IMPLEMENT: `lib/validation/status-flow.ts`
+- [x] VERIFY: 잘못된 상태 변경 시 에러
 
 #### Status Time Validation (CRITICAL)
-- [ ] TEST: completed 처리 시 예약 시간 지났는지 확인
-- [ ] TEST: 예약 시간 전 completed 시도 → 에러 "아직 예약 시간이 지나지 않았습니다"
-- [ ] TEST: 예약 시간 후 cancelled 시도 → 에러 "이미 시작된 예약은 취소할 수 없습니다"
-- [ ] IMPLEMENT: `lib/validation/status-flow.ts` (시간 검증 추가)
-- [ ] VERIFY: 시간 기반 상태 검증 확인
+- [x] TEST: completed 처리 시 예약 시간 지났는지 확인
+- [x] TEST: 예약 시간 전 completed 시도 → 에러 "아직 예약 시간이 지나지 않았습니다"
+- [x] TEST: 예약 시간 후 cancelled 시도 → 에러 "이미 시작된 예약은 취소할 수 없습니다"
+- [x] IMPLEMENT: `lib/validation/status-flow.ts` (시간 검증 추가)
+- [x] VERIFY: 시간 기반 상태 검증 확인
 
 #### Server Actions
-- [ ] TEST: `updateBookingStatus` - 상태 변경 (흐름 + 시간 검증)
-- [ ] TEST: `updateBooking` - 예약 정보 수정 (시간 변경 시 중복 체크)
-- [ ] TEST: `rescheduleBooking` - 예약 날짜/시간 변경 (자기 자신 제외 중복 체크)
-- [ ] TEST: `cancelBooking` - 예약 취소
-- [ ] TEST: `getBookingById` - 예약 상세 조회 (with service, customer)
-- [ ] IMPLEMENT: `actions/booking.ts` (추가)
-- [ ] VERIFY: Drizzle Studio에서 상태 변경 확인
+- [x] TEST: `updateBookingStatus` - 상태 변경 (흐름 + 시간 검증)
+- [x] TEST: `updateBooking` - 예약 정보 수정 (시간 변경 시 중복 체크)
+- [x] TEST: `rescheduleBooking` - 예약 날짜/시간 변경 (자기 자신 제외 중복 체크)
+- [x] TEST: `cancelBooking` - 예약 취소
+- [x] TEST: `getBookingById` - 예약 상세 조회 (with service, customer)
+- [x] IMPLEMENT: `actions/booking.ts` (추가)
+- [x] VERIFY: Drizzle Studio에서 상태 변경 확인
 
 #### UI Components
-- [ ] TEST: 상태 Badge 색상 표시 (yellow/blue/green/red)
-- [ ] TEST: 상태 변경 드롭다운 (허용된 상태만 + 시간 조건)
-- [ ] TEST: 예약 상세 모달
-- [ ] IMPLEMENT: `components/booking/booking-status-badge.tsx`
-- [ ] IMPLEMENT: `components/booking/booking-detail-modal.tsx`
-- [ ] VERIFY: 브라우저에서 상태 변경 테스트
+- [x] TEST: 상태 Badge 색상 표시 (yellow/blue/green/red)
+- [x] TEST: 상태 변경 드롭다운 (허용된 상태만 + 시간 조건)
+- [x] TEST: 예약 상세 모달
+- [x] IMPLEMENT: `components/booking/booking-status-badge.tsx`
+- [x] IMPLEMENT: `components/booking/booking-detail-modal.tsx`
+- [x] VERIFY: 브라우저에서 상태 변경 테스트
 
 ---
 
