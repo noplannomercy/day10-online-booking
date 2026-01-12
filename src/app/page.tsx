@@ -1,15 +1,19 @@
 import { getServices } from '@/actions/service';
 import { getBusinessHours } from '@/actions/business-hours';
+import { getBookings } from '@/actions/booking';
 import { ServiceList } from '@/components/service/service-list';
 import { BusinessHoursForm } from '@/components/service/business-hours-form';
+import { BookingList } from '@/components/booking/booking-list';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default async function Home() {
   const servicesResult = await getServices();
   const hoursResult = await getBusinessHours();
+  const bookingsResult = await getBookings();
 
   const services = servicesResult.data || [];
   const businessHours = hoursResult.data || [];
+  const bookings = bookingsResult.data || [];
 
   return (
     <div className="min-h-screen bg-background">
@@ -39,9 +43,7 @@ export default async function Home() {
           </TabsContent>
 
           <TabsContent value="bookings">
-            <div className="text-center py-12 text-muted-foreground">
-              예약 관리 기능은 Phase 4에서 구현됩니다.
-            </div>
+            <BookingList bookings={bookings} services={services} />
           </TabsContent>
 
           <TabsContent value="customers">
