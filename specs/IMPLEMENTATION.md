@@ -51,43 +51,43 @@
 
 ---
 
-## Phase 3: Service Management (10분)
+## Phase 3: Service Management (10분) ✅
 
 ### 3.1 Feature 1: 서비스 CRUD
 
 #### Server Actions
-- [ ] TEST: `createService` - 서비스 생성 후 DB 확인
-- [ ] TEST: `getServices` - 서비스 목록 조회 (isActive 필터)
-- [ ] TEST: `getServiceById` - 단일 서비스 조회 (duration, price)
-- [ ] TEST: `updateService` - 서비스 수정 후 DB 확인
-- [ ] TEST: `deleteService` - 예약 있으면 실패 (FK RESTRICT)
-- [ ] TEST: `toggleServiceActive` - isActive 토글 (soft delete 대안)
-- [ ] IMPLEMENT: `actions/service.ts`
-- [ ] VERIFY: Drizzle Studio에서 CRUD 동작 확인
+- [x] TEST: `createService` - 서비스 생성 후 DB 확인
+- [x] TEST: `getServices` - 서비스 목록 조회 (isActive 필터)
+- [x] TEST: `getServiceById` - 단일 서비스 조회 (duration, price)
+- [x] TEST: `updateService` - 서비스 수정 후 DB 확인
+- [x] TEST: `deleteService` - 예약 있으면 실패 (FK RESTRICT)
+- [x] TEST: `toggleServiceActive` - isActive 토글 (soft delete 대안)
+- [x] IMPLEMENT: `actions/service.ts`
+- [x] VERIFY: Drizzle Studio에서 CRUD 동작 확인
 
 #### UI Components
-- [ ] TEST: ServiceList 컴포넌트 렌더링
-- [ ] TEST: ServiceForm 다이얼로그 열기/닫기
-- [ ] IMPLEMENT: `components/service/service-list.tsx`
-- [ ] IMPLEMENT: `components/service/service-form.tsx`
-- [ ] VERIFY: 브라우저에서 서비스 CRUD 테스트
+- [x] TEST: ServiceList 컴포넌트 렌더링
+- [x] TEST: ServiceForm 다이얼로그 열기/닫기
+- [x] IMPLEMENT: `components/service/service-list.tsx`
+- [x] IMPLEMENT: `components/service/service-form.tsx`
+- [x] VERIFY: 브라우저에서 서비스 CRUD 테스트
 
 ### 3.2 Feature 2: 영업시간 설정
 
 #### Server Actions
-- [ ] TEST: `getBusinessHours` - 7일 영업시간 조회 (dayOfWeek 정렬)
-- [ ] TEST: `updateBusinessHours` - 영업시간 수정
-- [ ] TEST: `updateBusinessHours` - 기존 예약과 충돌 시 경고 반환
-- [ ] IMPLEMENT: `actions/business-hours.ts`
-- [ ] VERIFY: Drizzle Studio에서 영업시간 확인
+- [x] TEST: `getBusinessHours` - 7일 영업시간 조회 (dayOfWeek 정렬)
+- [x] TEST: `updateBusinessHours` - 영업시간 수정
+- [x] TEST: `updateBusinessHours` - 기존 예약과 충돌 시 경고 반환
+- [x] IMPLEMENT: `actions/business-hours.ts`
+- [x] VERIFY: Drizzle Studio에서 영업시간 확인
 
 #### UI Components
-- [ ] TEST: BusinessHoursForm 렌더링 (7일)
-- [ ] TEST: 요일별 isOpen 토글
-- [ ] TEST: 시간 입력 (openTime, closeTime)
-- [ ] TEST: 휴식시간 입력 (breakStart, breakEnd)
-- [ ] IMPLEMENT: `components/service/business-hours-form.tsx`
-- [ ] VERIFY: 브라우저에서 영업시간 수정 테스트
+- [x] TEST: BusinessHoursForm 렌더링 (7일)
+- [x] TEST: 요일별 isOpen 토글
+- [x] TEST: 시간 입력 (openTime, closeTime)
+- [x] TEST: 휴식시간 입력 (breakStart, breakEnd)
+- [x] IMPLEMENT: `components/service/business-hours-form.tsx`
+- [x] VERIFY: 브라우저에서 영업시간 수정 테스트
 
 ---
 
