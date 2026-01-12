@@ -4,50 +4,50 @@
 
 ---
 
-## Phase 1: Project Setup (5분)
+## Phase 1: Project Setup (5분) ✅
 
 ### 1.1 Drizzle ORM 설정
-- [ ] TEST: `drizzle.config.ts` 파일 존재 확인
-- [ ] IMPLEMENT: Drizzle 설정 파일 생성
-- [ ] VERIFY: `npx drizzle-kit studio` 실행 확인
+- [x] TEST: `drizzle.config.ts` 파일 존재 확인
+- [x] IMPLEMENT: Drizzle 설정 파일 생성
+- [x] VERIFY: `npx drizzle-kit studio` 실행 확인
 
 ### 1.2 PostgreSQL 연결
-- [ ] TEST: DB 연결 테스트 (`lib/db/index.ts`)
-- [ ] IMPLEMENT: PostgreSQL 연결 설정
-- [ ] VERIFY: Drizzle Studio에서 연결 확인
+- [x] TEST: DB 연결 테스트 (`lib/db/index.ts`)
+- [x] IMPLEMENT: PostgreSQL 연결 설정
+- [x] VERIFY: Drizzle Studio에서 연결 확인
 
 ### 1.3 shadcn/ui 추가 컴포넌트
-- [ ] TEST: 필요 컴포넌트 import 확인
-- [ ] IMPLEMENT: 추가 컴포넌트 설치 (textarea, switch, skeleton, toast 등)
-- [ ] VERIFY: 브라우저에서 렌더링 확인
+- [x] TEST: 필요 컴포넌트 import 확인
+- [x] IMPLEMENT: 추가 컴포넌트 설치 (textarea, switch, skeleton, toast 등)
+- [x] VERIFY: 브라우저에서 렌더링 확인
 
 ---
 
-## Phase 2: Database & Schema (10분)
+## Phase 2: Database & Schema (10분) ✅
 
 ### 2.1 Drizzle 스키마 정의
-- [ ] TEST: 4개 테이블 스키마 타입 체크
+- [x] TEST: 4개 테이블 스키마 타입 체크
   - services: id, name, description, duration, price, isActive
   - business_hours: id, dayOfWeek (UNIQUE), isOpen, openTime, closeTime, breakStart, breakEnd
   - customers: id, name, phone, email, memo
   - bookings: id, serviceId, customerId, date, startTime, endTime, status, memo, totalPrice
-- [ ] TEST: business_hours.dayOfWeek UNIQUE 제약조건 확인
-- [ ] TEST: bookings FK에 onDelete: 'restrict' 명시 확인
-- [ ] IMPLEMENT: `lib/db/schema.ts` 작성
-- [ ] VERIFY: TypeScript 에러 없음
+- [x] TEST: business_hours.dayOfWeek UNIQUE 제약조건 확인
+- [x] TEST: bookings FK에 onDelete: 'restrict' 명시 확인
+- [x] IMPLEMENT: `lib/db/schema.ts` 작성
+- [x] VERIFY: TypeScript 에러 없음
 
 ### 2.2 Migration 실행
-- [ ] TEST: 마이그레이션 파일 생성 확인
-- [ ] IMPLEMENT: `npx drizzle-kit generate && npx drizzle-kit push`
-- [ ] VERIFY: Drizzle Studio에서 테이블 4개 + 제약조건 확인
+- [x] TEST: 마이그레이션 파일 생성 확인
+- [x] IMPLEMENT: `npx drizzle-kit generate && npx drizzle-kit push`
+- [x] VERIFY: Drizzle Studio에서 테이블 4개 + 제약조건 확인
 
 ### 2.3 Seed 데이터
-- [ ] TEST: seed 함수 실행 후 데이터 존재 확인
-- [ ] TEST: 동일 dayOfWeek 중복 insert 시 에러 확인 (UNIQUE)
-- [ ] IMPLEMENT: `lib/db/seed.ts` 작성 (upsert 사용)
+- [x] TEST: seed 함수 실행 후 데이터 존재 확인
+- [x] TEST: 동일 dayOfWeek 중복 insert 시 에러 확인 (UNIQUE)
+- [x] IMPLEMENT: `lib/db/seed.ts` 작성 (upsert 사용)
   - 샘플 서비스 3개 (헤어컷, 염색, 펌)
   - 영업시간 7일 (일요일 휴무, 월-금 09:00-18:00, 토 10:00-15:00)
-- [ ] VERIFY: Drizzle Studio에서 seed 데이터 확인
+- [x] VERIFY: Drizzle Studio에서 seed 데이터 확인
 
 ---
 
