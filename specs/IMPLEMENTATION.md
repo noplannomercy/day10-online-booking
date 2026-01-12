@@ -104,10 +104,11 @@
 - [x] IMPLEMENT: `actions/customer.ts`
 - [x] VERIFY: Drizzle Studio에서 고객 데이터 확인
 
-#### UI Components
+#### UI Components (Phase 4 완료 시점에는 미구현, 나중에 추가 완료)
 - [x] TEST: CustomerList 렌더링
 - [x] TEST: CustomerDetail - 예약 히스토리 표시
 - [x] IMPLEMENT: `components/customer/customer-list.tsx`
+- [x] IMPLEMENT: `components/customer/customer-form.tsx`
 - [x] IMPLEMENT: `components/customer/customer-detail.tsx`
 - [x] VERIFY: 브라우저에서 고객 관리 테스트
 
