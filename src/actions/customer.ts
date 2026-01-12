@@ -1,8 +1,8 @@
 'use server';
 
 import { db } from '@/lib/db';
-import { customers, type NewCustomer } from '@/lib/db/schema';
-import { eq, or, like } from 'drizzle-orm';
+import { customers, bookings, services, type NewCustomer } from '@/lib/db/schema';
+import { eq, or, like, desc } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 
 export async function createCustomer(data: NewCustomer) {
@@ -104,5 +104,42 @@ export async function findOrCreateCustomer(phone: string, name: string) {
   } catch (error) {
     console.error('findOrCreateCustomer error:', error);
     return { success: false, error: '고객 처리에 실패했습니다.' };
+  }
+}
+
+export async function getCustomerWithBookings(customerId: string) {
+  try {
+    const [customer] = await db
+      .select()
+      .from(customers)
+      .where(eq(customers.id, customerId))
+      .limit(1);
+
+    if (!customer) {
+      return { success: false, error: '고객을 찾을 수 없습니다.' };
+    }
+
+    const customerBookings = await db
+      .select()
+      .from(bookings)
+      .leftJoin(services, eq(bookings.serviceId, services.id))
+      .where(eq(bookings.customerId, customerId))
+      .orderBy(desc(bookings.date), desc(bookings.startTime));
+
+    const bookingsWithDetails = customerBookings.map((row) => ({
+      booking: row.bookings,
+      service: row.services,
+    }));
+
+    return {
+      success: true,
+      data: {
+        customer,
+        bookings: bookingsWithDetails,
+      },
+    };
+  } catch (error) {
+    console.error('getCustomerWithBookings error:', error);
+    return { success: false, error: '고객 정보 조회에 실패했습니다.' };
   }
 }

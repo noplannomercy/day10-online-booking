@@ -1,6 +1,7 @@
 import { getServices } from '@/actions/service';
 import { getBusinessHours } from '@/actions/business-hours';
 import { getBookings } from '@/actions/booking';
+import { getCustomers } from '@/actions/customer';
 import {
   getDashboardStats,
   getServiceBookingStats,
@@ -11,6 +12,7 @@ import { ServiceList } from '@/components/service/service-list';
 import { BusinessHoursForm } from '@/components/service/business-hours-form';
 import { BookingList } from '@/components/booking/booking-list';
 import { CalendarView } from '@/components/calendar/calendar-view';
+import { CustomerList } from '@/components/customer/customer-list';
 import { StatsCards } from '@/components/dashboard/stats-cards';
 import { ServiceChart } from '@/components/dashboard/service-chart';
 import { BookingTrendChart } from '@/components/dashboard/booking-trend-chart';
@@ -21,10 +23,12 @@ export default async function Home() {
   const servicesResult = await getServices();
   const hoursResult = await getBusinessHours();
   const bookingsResult = await getBookings();
+  const customersResult = await getCustomers();
 
   const services = servicesResult.data || [];
   const businessHours = hoursResult.data || [];
   const bookings = bookingsResult.data || [];
+  const customers = customersResult.data || [];
 
   // Dashboard stats
   const dashboardStats = await getDashboardStats();
@@ -69,9 +73,7 @@ export default async function Home() {
           </TabsContent>
 
           <TabsContent value="customers">
-            <div className="text-center py-12 text-muted-foreground">
-              고객 관리 기능은 Phase 4에서 구현됩니다.
-            </div>
+            <CustomerList customers={customers} />
           </TabsContent>
 
           <TabsContent value="dashboard">
