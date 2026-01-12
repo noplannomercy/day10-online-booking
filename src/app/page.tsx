@@ -17,6 +17,7 @@ import { StatsCards } from '@/components/dashboard/stats-cards';
 import { ServiceChart } from '@/components/dashboard/service-chart';
 import { BookingTrendChart } from '@/components/dashboard/booking-trend-chart';
 import { TodayBookings } from '@/components/dashboard/today-bookings';
+import { NotificationBadge } from '@/components/notifications/notification-badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export default async function Home() {
@@ -40,8 +41,13 @@ export default async function Home() {
     <div className="min-h-screen bg-background">
       <header className="border-b">
         <div className="container mx-auto px-4 py-6">
-          <h1 className="text-3xl font-bold">Online Booking System</h1>
-          <p className="text-muted-foreground">서비스 예약 관리 시스템</p>
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold">Online Booking System</h1>
+              <p className="text-muted-foreground">서비스 예약 관리 시스템</p>
+            </div>
+            <NotificationBadge />
+          </div>
         </div>
       </header>
 

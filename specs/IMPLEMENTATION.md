@@ -265,15 +265,32 @@
 - [x] IMPLEMENT: `components/dashboard/today-bookings.tsx`
 - [x] VERIFY: 브라우저에서 차트 렌더링 확인
 
-### 6.2 Feature 10: 알림 UI
+### 6.2 Feature 10: 알림 UI ✅
+
+#### Server Actions
+- [x] TEST: `getNotifications` - 오늘 예약 + 신규 예약 조회
+- [x] TEST: `getUpcomingBookings` - 1시간 이내 예약 조회
+- [x] IMPLEMENT: `actions/notifications.ts`
+- [x] VERIFY: 알림 데이터 정확성 확인
+
+#### Helper Functions
+- [x] TEST: Web Notifications API 권한 요청
+- [x] TEST: 브라우저 알림 표시
+- [x] IMPLEMENT: `lib/notifications.ts`
+- [x] VERIFY: 브라우저 알림 동작 확인
 
 #### UI Components
-- [ ] TEST: 오늘 예약 알림 배지 (헤더)
-- [ ] TEST: 다가오는 예약 리스트
-- [ ] TEST: 신규 예약 하이라이트 (최근 24시간)
-- [ ] IMPLEMENT: `components/notifications/notification-badge.tsx`
-- [ ] IMPLEMENT: `components/notifications/upcoming-bookings.tsx`
-- [ ] VERIFY: 브라우저에서 알림 UI 확인
+- [x] TEST: NotificationProvider - Context + 실시간 체크 (1분 간격)
+- [x] TEST: NotificationBadge - 헤더 알림 아이콘 + 배지
+- [x] TEST: NotificationDropdown - 알림 드롭다운 리스트
+- [x] TEST: 오늘 예약 알림 배지 (헤더)
+- [x] TEST: 다가오는 예약 리스트 (1시간 이내)
+- [x] TEST: 신규 예약 하이라이트 (최근 24시간)
+- [x] IMPLEMENT: `components/notifications/notification-provider.tsx`
+- [x] IMPLEMENT: `components/notifications/notification-badge.tsx`
+- [x] IMPLEMENT: `components/notifications/notification-dropdown.tsx`
+- [x] VERIFY: 브라우저에서 알림 UI 확인
+- [x] VERIFY: 브라우저 네이티브 알림 동작 확인
 
 ### 6.3 최종 테스트
 
